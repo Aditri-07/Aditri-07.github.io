@@ -50,6 +50,73 @@ li .star{margin-top:.3em}
 html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate%28-45 16 16%29' stroke='%23e5e2de' stroke-width='1.1' paint-order='stroke' stroke-linejoin='round'%3E%3Cpath d='M16 24.5 C16 28 19.5 29 21 27 C21.8 25.4 23.8 25.8 23.6 28.2' fill='none' stroke='%23dc3b2f' stroke-width='1.5' stroke-linecap='round'/%3E%3Cellipse cx='16' cy='17.5' rx='6' ry='7.8' fill='%23dc3b2f'/%3E%3Cpath d='M16 1.6 C17.6 4 19.6 7 19.4 10.5 C19.2 12.8 12.8 12.8 12.6 10.5 C12.4 7 14.4 4 16 1.6 Z' fill='%23dc3b2f'/%3E%3Ccircle cx='12.6' cy='9.2' r='2.4' fill='%23dc3b2f'/%3E%3Ccircle cx='19.4' cy='9.2' r='2.4' fill='%23dc3b2f'/%3E%3Ccircle cx='12.6' cy='9.2' r='1.1' fill='%238f1d16' stroke='none'/%3E%3Ccircle cx='19.4' cy='9.2' r='1.1' fill='%238f1d16' stroke='none'/%3E%3Ccircle cx='14.6' cy='6.6' r='.95' fill='%23161514' stroke='none'/%3E%3Ccircle cx='17.4' cy='6.6' r='.95' fill='%23161514' stroke='none'/%3E%3Ccircle cx='16' cy='1.9' r='.9' fill='%23161514' stroke='none'/%3E%3Cpath d='M14 3.4 L9.5 2.2 M14 3.9 L9.6 4.6 M18 3.4 L22.5 2.2 M18 3.9 L22.4 4.6' stroke='%23161514' stroke-width='.45' fill='none'/%3E%3C/g%3E%3C/svg%3E") 5 5,auto}
 a,button,.btn,.chip,input[type=range],label{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate%28-45 16 16%29' stroke='%23e5e2de' stroke-width='1.1' paint-order='stroke' stroke-linejoin='round'%3E%3Cpath d='M16 24.5 C16 28 19.5 29 21 27 C21.8 25.4 23.8 25.8 23.6 28.2' fill='none' stroke='%23a8231a' stroke-width='1.5' stroke-linecap='round'/%3E%3Cellipse cx='16' cy='17.5' rx='6' ry='7.8' fill='%23a8231a'/%3E%3Cpath d='M16 1.6 C17.6 4 19.6 7 19.4 10.5 C19.2 12.8 12.8 12.8 12.6 10.5 C12.4 7 14.4 4 16 1.6 Z' fill='%23a8231a'/%3E%3Ccircle cx='12.6' cy='9.2' r='2.4' fill='%23a8231a'/%3E%3Ccircle cx='19.4' cy='9.2' r='2.4' fill='%23a8231a'/%3E%3Ccircle cx='12.6' cy='9.2' r='1.1' fill='%235e120d' stroke='none'/%3E%3Ccircle cx='19.4' cy='9.2' r='1.1' fill='%235e120d' stroke='none'/%3E%3Ccircle cx='14.6' cy='6.6' r='.95' fill='%23161514' stroke='none'/%3E%3Ccircle cx='17.4' cy='6.6' r='.95' fill='%23161514' stroke='none'/%3E%3Ccircle cx='16' cy='1.9' r='.9' fill='%23161514' stroke='none'/%3E%3Cpath d='M14 3.4 L9.5 2.2 M14 3.9 L9.6 4.6 M18 3.4 L22.5 2.2 M18 3.9 L22.4 4.6' stroke='%23161514' stroke-width='.45' fill='none'/%3E%3C/g%3E%3C/svg%3E") 5 5,pointer}
 
+
+/* ---- interactive lab: ink-on-paper charts ---- */
+:root{ --band:rgba(22,21,20,.10); --red-wash:rgba(220,59,47,.14); --grid:rgba(22,21,20,.10); --axis:#8a847e; }
+.page{gap:30px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);
+  padding:10px 0;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.ctl .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.ctl output{font-family:var(--mono);font-size:13px;font-weight:500;min-width:3.2ch;font-variant-numeric:tabular-nums}
+.chips{display:inline-flex;gap:4px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:2px 10px;line-height:1.5}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip:hover{border-color:var(--red);color:var(--red)} .chip[aria-pressed="true"]:hover{color:var(--paper);background:var(--red);border-color:var(--red)}
+input[type=range]{accent-color:var(--red);width:150px;max-width:40vw}
+.btn{font-family:var(--sans);font-weight:800;font-size:13.5px;letter-spacing:-.01em;background:var(--ink);color:var(--paper);border:0;border-radius:2px;padding:6px 12px}
+.btn:hover{background:var(--red)}
+.lab{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.lab h2{margin:0;font-family:var(--sans);font-weight:800;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.045em;line-height:1.05;display:flex;gap:.35em;align-items:baseline;text-wrap:balance}
+.lab h2 .star{width:.6em;height:.6em;flex:none}
+.lab .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.lab p{margin:0;max-width:64ch}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.read div{padding:10px 12px 10px 0;display:flex;flex-direction:column;gap:2px;min-width:0}
+.read b{font-family:var(--sans);font-weight:800;font-size:clamp(20px,2.6vw,26px);letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.read span{font-size:12.5px;color:var(--ink-soft)}
+.read .hot b{color:var(--red)}
+.plot{position:relative;width:100%;min-width:0}
+.plot svg{display:block;width:100%;height:auto;overflow:hidden}
+.plot text{font-family:var(--mono);font-size:10.5px;fill:var(--ink-soft)}
+.plot .lbl{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:-.01em}
+.plot .lbl.red{fill:var(--red)} .plot .lbl.ink{fill:var(--ink)}
+.cap{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);max-width:80ch;margin:0}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11.5px;line-height:1.5;padding:6px 9px;border-left:3px solid var(--red);white-space:nowrap;z-index:3;transform:translate(12px,-50%)}
+.tip.flip{transform:translate(calc(-100% - 12px),-50%)}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;max-width:none;border-top:1px solid var(--rule)}
+.steps li{counter-increment:s;display:flex;flex-direction:column;gap:6px;padding:12px 14px 12px 0;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:900;color:var(--red);font-size:28px;line-height:1}
+.steps code{font-family:var(--mono);font-size:12.5px;background:var(--paper-2);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+.steps span{font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid currentColor;width:max-content}
+.pill.ok{color:var(--ink)} .pill.miss{color:var(--red)}
+.busy{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);min-height:1.5em}
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px 8px 0;text-align:right;border-bottom:1px solid var(--rule);font-size:14px}
+th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{color:var(--red);font-weight:800}
+tbody tr:hover td{background:var(--paper-2)}
+@media (max-width:560px){ .bar{gap:8px 16px} input[type=range]{width:110px} }
+
+
+code.eq{font-family:var(--mono);font-size:13px;background:var(--paper-2);padding:1px 6px;border-radius:2px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+.legend .lg{display:inline-flex;align-items:center;gap:6px}
+.pair{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:0 18px;border-top:2px solid var(--ink)}
+.pair>div{padding:10px 0;border-bottom:1px solid var(--rule);min-width:0}
+.pair .nm{font-weight:800;letter-spacing:-.02em;font-size:15px;line-height:1.25}
+.pair .nm small{display:block;font-family:var(--mono);font-weight:400;font-size:11px;color:var(--ink-soft);letter-spacing:0}
+.pair .bars{display:flex;flex-direction:column;gap:5px;justify-content:center}
+.pair .b{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+.pair .b .tr{display:flex;align-items:center;gap:8px;min-width:0}
+.pair .b i{display:block;height:9px;background:var(--ink-soft);flex:none;transition:width .35s}
+.pair .b.v2 i{background:var(--red)} .pair .b.v2{color:var(--red)} .pair .b.v2 em{font-weight:500}
+.pair .b em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}.pair .nm{border-bottom:0;padding-bottom:0}}
+@media (prefers-reduced-motion:reduce){.pair .b i{transition:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="rough" x="-5%" y="-10%" width="110%" height="120%">
@@ -71,6 +138,73 @@ a,button,.btn,.chip,input[type=range],label{cursor:url("data:image/svg+xml,%3Csv
   <p class="lede">A rules-based, sector-neutral multi-factor index over US technology and technology-adjacent equities, with a written methodology. The most useful result is the one that made the backtest worse.</p>
   <div class="figs"><div class="fig"><b>24.8% → 5.9%</b><span>annualized return after fixing a look-ahead bias in fundamentals</span></div></div>
   <ul><li><svg class="star" width="0.85em" height="0.85em" aria-hidden="true"><use href="#spark"/></svg><span>Value, Quality, Momentum and Low Volatility factors across semiconductors, hardware, software, IT services, communications equipment and internet/media.</span></li><li><svg class="star" width="0.85em" height="0.85em" aria-hidden="true"><use href="#spark"/></svg><span>Quarterly rebalancing with explicit selection and weighting rules and single-name and subsector weight caps.</span></li><li><svg class="star" width="0.85em" height="0.85em" aria-hidden="true"><use href="#spark"/></svg><span>Fundamentals were being used before they were public. Fixing it removed most of the return, and the write-up treats that as the finding.</span></li></ul>
+  <section class="lab" aria-labelledby="h-seen">
+  <span class="kicker">The bug, made visible</span>
+  <h2 id="h-seen"><svg class="star" aria-hidden="true"><use href="#spark"/></svg>What the backtest could see</h2>
+  <p>Pick a rebalance date. The first version scored every rebalance with one snapshot of fundamentals taken on the day the data was fetched. The fix lets a quarter in only once it would plausibly have been filed: <code class="eq">quarter_end ≤ rebalance − lag</code>.</p>
+  <div class="ctl">
+    <label class="k" for="fxReb">Rebalance</label><input id="fxReb" type="range" min="0" max="27" step="1" value="6"><output id="fxRebOut" for="fxReb"></output>
+    <label class="k" for="fxLag">Reporting lag</label><input id="fxLag" type="range" min="0" max="120" step="15" value="60"><output id="fxLagOut" for="fxLag"></output>
+    <button class="btn" type="button" id="fxPlay">▶ walk forward</button>
+  </div>
+  <div class="read" id="fxRead"></div>
+  <div class="legend"><span class="lg"><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" fill="#161514"/></svg>public by the rebalance</span><span class="lg"><svg width="14" height="14" aria-hidden="true"><rect x=".5" y=".5" width="13" height="13" fill="none" stroke="#8a847e" stroke-dasharray="2 2"/></svg>not yet filed, or in the future</span><span class="lg"><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" fill="#dc3b2f"/></svg>what v1 used</span></div>
+  <div class="plot" id="fxPlot"></div>
+  <p class="cap">Diagram of the rule in <code class="eq">data/point_in_time.py</code>, drawn with calendar quarters. The 60-day lag is an assumption, since the data source gives quarter-end dates and not filing dates; the methodology says so. Set the lag to 0 and the quarter that ended on the rebalance date leaks in.</p>
+</section>
+
+<section class="lab" aria-labelledby="h-cost">
+  <span class="kicker">The result</span>
+  <h2 id="h-cost"><svg class="star" aria-hidden="true"><use href="#spark"/></svg>What the fix cost</h2>
+  <p>Same rules, same universe, same period. Only the data the model was allowed to see changed.</p>
+  <div class="pair" id="fxPair"></div>
+  <p class="cap">v1 = current-snapshot fundamentals; v2 = point-in-time. From FINDINGS.md in the repo. Tracking error rose because the benchmark was also rebuilt point-in-time. The backtest still carries survivorship bias in the starting universe, so these numbers show the mechanism and are not a track record.</p>
+</section>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DAY=864e5, QN=["Q1","Q2","Q3","Q4"], MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const qend=(y,q)=>Date.UTC(y,q*3+3,0);
+  const Q=[]; for(let y=2018;y<=2026;y++) for(let q=0;q<4;q++){ if(y===2026&&q>0) break; Q.push({y,q,end:qend(y,q)}); }
+  const REB=Q.filter(c=>c.y>=2019&&c.y<=2025);           // quarterly rebalances, 2019 onward
+  const FETCH=Q[Q.length-1];
+  const dstr=t=>{ const d=new Date(t); return d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear(); };
+  let ri=6, lag=60, timer=0;
+  const W=760,H=150,L=8,R=8, cw=(W-L-R)/Q.length, top=44, ch=40;
+  function draw(){
+    const reb=REB[ri], cut=reb.end-lag*DAY;
+    const vis=Q.filter(c=>c.end<=cut), latest=vis[vis.length-1];
+    const xr=L+cw*(Q.indexOf(reb)+1);
+    let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fiscal quarters visible to the backtest at the ${QN[reb.q]} ${reb.y} rebalance">`;
+    Q.forEach((c,i)=>{ const x=L+cw*i, on=c.end<=cut, isF=c===FETCH;
+      s+=`<rect x="${x+1.5}" y="${top}" width="${cw-3}" height="${ch}" fill="${isF?"#dc3b2f":on?"#161514":"none"}" stroke="${isF?"#dc3b2f":on?"#161514":"#8a847e"}" stroke-dasharray="${on||isF?"":"2 2"}"/>`;
+      if(c===latest) s+=`<rect x="${x-1}" y="${top-3}" width="${cw+2}" height="${ch+6}" fill="none" stroke="#161514" stroke-width="1.5"/>`;
+      if(c.q===0) s+=`<text x="${x+2}" y="${top+ch+16}">${c.y}</text>`; });
+    s+=`<line x1="${xr}" x2="${xr}" y1="${top-16}" y2="${top+ch+6}" stroke="#161514" stroke-width="2"/><text class="lbl ink" x="${xr}" y="${top-22}" text-anchor="${xr>W*.8?"end":xr<W*.2?"start":"middle"}">rebalance ${QN[reb.q]} ${reb.y}</text>`;
+    const xf=L+cw*(Q.length-.5), ya=top+ch+30;
+    s+=`<path d="M${xr} ${ya} H${xf-4}" fill="none" stroke="#dc3b2f" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M${xf-10} ${ya-4} L${xf-2} ${ya} L${xf-10} ${ya+4}" fill="none" stroke="#dc3b2f" stroke-width="1.5"/><line x1="${xr}" x2="${xr}" y1="${ya-5}" y2="${ya+5}" stroke="#dc3b2f" stroke-width="1.5"/>`;
+    s+=`<text class="lbl red" x="${(xr+xf)/2}" y="${ya+17}" text-anchor="middle">v1 reached ${((FETCH.end-reb.end)/DAY/365.25).toFixed(1)} years ahead</text></svg>`;
+    $("fxPlot").innerHTML=s;
+    const hidden=Q.filter(c=>c.end>cut&&c.end<=reb.end).length;
+    $("fxRead").innerHTML=`<div><b>${latest?QN[latest.q]+" "+latest.y:"none"}</b><span>latest quarter v2 can use${latest?", assumed public "+dstr(latest.end+lag*DAY):""}</span></div><div><b>${hidden}</b><span>${hidden===1?"quarter has":"quarters have"} ended but ${hidden===1?"is":"are"} held back</span></div><div class="hot"><b>${((FETCH.end-reb.end)/DAY/365.25).toFixed(1)} yr</b><span>of hindsight in every v1 score at this date</span></div>`;
+    $("fxRebOut").textContent=dstr(reb.end); $("fxLagOut").textContent=lag+" days"; $("fxReb").value=ri;
+  }
+  $("fxReb").max=REB.length-1;
+  $("fxReb").addEventListener("input",e=>{ stop(); ri=+e.target.value; draw(); });
+  $("fxLag").addEventListener("input",e=>{ lag=+e.target.value; draw(); });
+  function stop(){ clearInterval(timer); timer=0; $("fxPlay").textContent="▶ walk forward"; }
+  $("fxPlay").addEventListener("click",()=>{ if(timer) return stop(); if(ri>=REB.length-1) ri=0; $("fxPlay").textContent="❚❚ pause";
+    timer=setInterval(()=>{ if(ri>=REB.length-1) return stop(); ri++; draw(); },still?700:320); });
+  draw();
+
+  const M=[["Annualized return","",24.79,5.85,"%"],["Annualized volatility","",23.11,8.18,"%"],["Sharpe ratio","",1.07,0.74,""],["Max drawdown","",-39.09,-12.72,"%"],["Tracking error","vs cap-weighted benchmark",16.47,21.83,"%"],["Information ratio","negative in both",-0.81,-0.69,""]];
+  $("fxPair").innerHTML=M.map(m=>{ const mx=Math.max(Math.abs(m[2]),Math.abs(m[3])), f=v=>(v<0?"−":"")+Math.abs(v).toFixed(2)+m[4];
+    const bar=(lab,v,c)=>`<div class="b ${c}"><span>${lab}</span><span class="tr"><i style="width:${(78*Math.abs(v)/mx).toFixed(1)}%"></i><em>${f(v)}</em></span></div>`;
+    return `<div class="nm">${m[0]}${m[1]?`<small>${m[1]}</small>`:""}</div><div class="bars">${bar("v1",m[2],"v1")}${bar("v2",m[3],"v2")}</div>`; }).join("");
+})();
+</script>
+
   <div class="links"><a class="out" href="https://github.com/Aditri-07/tech-factor-index">repo ↗</a></div>
   <nav class="nav" aria-label="More projects"><a href="work-tail-risk.html">← tail risk</a><a href="work-trading-analytics.html">trading analytics →</a></nav>
 </main>
