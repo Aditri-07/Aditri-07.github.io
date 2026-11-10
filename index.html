@@ -33,6 +33,9 @@ html,body{height:100%}
 .sky canvas{display:block;width:100%;aspect-ratio:1003/402;height:auto;max-width:100%}
 .sky .beacon{position:absolute;left:50%;top:6%;width:clamp(26px,3.6vw,40px);height:clamp(26px,3.6vw,40px);transform:translate(-50%,-62%);background:none;border:0;padding:0;cursor:inherit}
 .sky .beacon .star{width:100%;height:100%}
+.sky .beacon{transition:opacity .2s}
+.sky.plate .beacon{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.sky .beacon{transition:none}}
 .sky .beacon .tip{position:absolute;left:calc(100% + 10px);top:50%;transform:translate(-6px,-50%) rotate(-2deg);opacity:0;pointer-events:none;white-space:nowrap;
   font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:6px 10px 6px 12px;border-left:3px solid var(--red);
   background-image:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(229,226,222,.08) 6px 12px);transition:opacity .15s,transform .2s}
@@ -205,7 +208,7 @@ a,button,.btn,.chip,input[type=range],label{cursor:url("data:image/svg+xml,%3Csv
     else if(still&&scene&&shown!==scene) raf=requestAnimationFrame(loop);
   }
   function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
-  function show(key){ scene=key&&SCENES[key]?key:null; if(hint) hint.textContent=scene?SCENES[scene].cap:HINT0; kick(); }
+  function show(key){ scene=key&&SCENES[key]?key:null; cv.parentElement.classList.toggle("plate",!!scene); if(hint) hint.textContent=scene?SCENES[scene].cap:HINT0; kick(); }
   function draw(){ if(layout()) paint(performance.now()); }
   src.onload=draw; draw(); let t; window.addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(draw,120);});
 
