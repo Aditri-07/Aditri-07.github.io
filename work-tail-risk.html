@@ -79,12 +79,14 @@ input[type=range]{accent-color:var(--red);width:150px;max-width:40vw}
 .plot{position:relative;width:100%;min-width:0}
 .plot svg{display:block;width:100%;height:auto;overflow:hidden}
 .plot text{font-family:var(--mono);font-size:10.5px;fill:var(--ink-soft)}
-.plot .lbl{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:-.01em}
+.plot .lbl{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:-.01em;paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.sym{text-transform:none;letter-spacing:0}
+.steps sub,.steps sup{font-size:.75em;line-height:0}
 .plot .lbl.red{fill:var(--red)} .plot .lbl.ink{fill:var(--ink)}
 .cap{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);max-width:80ch;margin:0}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11.5px;line-height:1.5;padding:6px 9px;border-left:3px solid var(--red);white-space:nowrap;z-index:3;transform:translate(12px,-50%)}
 .tip.flip{transform:translate(calc(-100% - 12px),-50%)}
-.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;max-width:none;border-top:1px solid var(--rule)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;max-width:none;border-top:1px solid var(--rule)}
 .steps li{counter-increment:s;display:flex;flex-direction:column;gap:6px;padding:12px 14px 12px 0;border-bottom:1px solid var(--rule)}
 .steps li::before{content:counter(s);font-family:var(--display);font-weight:900;color:var(--red);font-size:28px;line-height:1}
 .steps code{font-family:var(--mono);font-size:12.5px;background:var(--paper-2);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
@@ -99,7 +101,7 @@ th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;t
 th:first-child,td:first-child{text-align:left}
 tr.hl td{color:var(--red);font-weight:800}
 tbody tr:hover td{background:var(--paper-2)}
-@media (max-width:560px){ .bar{gap:8px 16px} input[type=range]{width:110px} }
+@media (max-width:560px){ .bar{gap:8px 16px} input[type=range]{width:110px} h1{font-size:clamp(34px,10.8vw,44px)} .pill{font-size:11px;padding:2px 7px;white-space:nowrap} }
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="rough" x="-5%" y="-10%" width="110%" height="120%">
@@ -112,66 +114,66 @@ tbody tr:hover td{background:var(--paper-2)}
   <symbol id="spark" viewBox="0 0 20 20"><path d="M10 0 L11.6 8.4 L20 10 L11.6 11.6 L10 20 L8.4 11.6 L0 10 L8.4 8.4 Z"/></symbol>
 </svg>
 <main class="page">
-  <div class="top"><a href="index.html">← aDiTrI</a><span>04 / 08</span></div>
+  <div class="top"><a href="index.html">← aDiTrI</a><span>04 / 09</span></div>
   <header>
     <div class="eyebrow"><svg class="star" width="0.8em" height="0.8em" aria-hidden="true"><use href="#spark"/></svg>tail risk</div>
     <h1 class="rough">VaR &amp; Tail Risk Under Model Misspecification</h1>
   </header>
   <div class="tags"><span class="tag">Monte Carlo</span><span class="tag">Importance sampling</span><span class="tag">Discrete moment matching</span><span class="tag">Linear programming</span><span class="tag">Working paper</span></div>
-  <p class="lede">What happens to high-confidence VaR when the model you estimate with has thinner tails than the world? A Gaussian model calibrated to QQQ daily returns is tested against Student-t returns, comparing an efficient estimator with a robust one. Everything below recomputes in your browser as you move the controls.</p>
-  <div class="figs"><div class="fig"><b>16.5%</b><span>tail VaR underestimate by importance sampling at 99.5%, ν = 5</span></div><div class="fig"><b>154 → 91</b><span>effective sample size, 99% → 99.5%</span></div><div class="fig"><b>ν = 5, 7, 10</b><span>Student-t tails tested</span></div></div>
+  <p class="lede">What happens to high-confidence VaR when the model you estimate with has thinner tails than the world? A Gaussian model calibrated to QQQ daily returns is tested against Student-t returns, comparing an efficient estimator with a robust one. The charts recompute in your browser as you move the controls.</p>
+  <div class="figs"><div class="fig"><b>16.5%</b><span>99.5% VaR understated by importance sampling at ν&nbsp;=&nbsp;5 (paper, mean of 40 trials)</span></div><div class="fig"><b>154 → 91</b><span>mean effective sample size out of 10,000 draws, 99% → 99.5%</span></div><div class="fig"><b>ν = 5, 7, 10</b><span>Student-t tails tested</span></div></div>
 
   <div class="bar" role="group" aria-label="Scenario">
     <div class="ctl"><span class="k">True tails</span><label for="nu" class="k" style="text-transform:none;letter-spacing:0">ν</label><input id="nu" type="range" min="3" max="30" step="1" value="5" aria-label="Student-t degrees of freedom"><output id="nuOut" for="nu">5</output>
       <span class="chips" id="nuChips"><button class="chip" type="button" data-nu="5">5</button><button class="chip" type="button" data-nu="7">7</button><button class="chip" type="button" data-nu="10">10</button></span></div>
-    <div class="ctl"><span class="k">Confidence α</span><span class="chips" id="aChips"><button class="chip" type="button" data-a="0.99">99%</button><button class="chip" type="button" data-a="0.995">99.5%</button><button class="chip" type="button" data-a="0.999">99.9%</button></span></div>
+    <div class="ctl"><span class="k">Confidence <span class="sym">α</span></span><span class="chips" id="aChips"><button class="chip" type="button" data-a="0.99">99%</button><button class="chip" type="button" data-a="0.995">99.5%</button><button class="chip" type="button" data-a="0.999">99.9%</button></span></div>
   </div>
 
   <section class="lab" aria-labelledby="h-gap">
     <span class="kicker">The problem</span>
     <h2 id="h-gap"><svg class="star" aria-hidden="true"><use href="#spark"/></svg>Thin-tailed model, fat-tailed world</h2>
-    <p>Both distributions below have the same mean and the same daily volatility. They agree almost everywhere, until you go far enough into the loss tail, which is exactly where VaR is read. The dashed line is the tail probability 1 − α; each curve crosses it at its own VaR.</p>
+    <p>Both distributions below have the same mean and the same daily volatility. They look alike until you go far enough into the loss tail, which is exactly where VaR is read. The dashed line is the tail probability 1 − α; each curve crosses it at its own VaR.</p>
     <div class="read">
       <div><b id="gGauss">–</b><span>Gaussian VaR (the model)</span></div>
       <div class="hot"><b id="gTrue">–</b><span>Student-t VaR (the world)</span></div>
       <div class="hot"><b id="gGap">–</b><span>how much the model understates it</span></div>
     </div>
     <div class="plot" id="pTail"></div>
-    <p class="cap">Probability that the 1-day loss exceeds x, log scale. Daily volatility σ ≈ 1.08%, mean ≈ 0, both implied by Table 1 of the paper. The Student-t is rescaled to the same variance as the Gaussian.</p>
+    <p class="cap">Probability that the 1-day loss exceeds x, log scale. Calibrated to 501 daily QQQ log-returns, 2023 to 2024: mean return μ = 0.134%, volatility σ = 1.129%. Loss is minus the return. The Student-t is rescaled to the same mean and variance as the Gaussian.</p>
   </section>
 
   <section class="lab" aria-labelledby="h-is">
     <span class="kicker">Estimator 1 · efficient</span>
     <h2 id="h-is"><svg class="star" aria-hidden="true"><use href="#spark"/></svg>Importance sampling: precise, but aimed at the model</h2>
     <ol class="steps">
-      <li><span>Shift the sampling distribution into the tail by exponential tilting:</span><code>N(μ − θ, σ²),  θ = −σ·z₁₋α</code></li>
-      <li><span>Reweight every draw by the likelihood ratio so the estimate stays unbiased under the model:</span><code>w(x) = φ(x) / φθ(x)</code></li>
-      <li><span>Find VaR by bracketing and bisection on the weighted tail probability:</span><code>p̂IS(x) = (1/N) Σ wᵢ·1{Lᵢ &gt; x} = 1 − α</code></li>
+      <li><span>Sample returns from a Gaussian shifted into the loss tail (exponential tilting):</span><code>R ~ N(μ − θ, σ²),  θ = σ·z<sub>α</sub></code></li>
+      <li><span>Weight every draw by the likelihood ratio, so tail probabilities stay unbiased under the model:</span><code>w(r) = f(r) / f<sub>θ</sub>(r)</code></li>
+      <li><span>Find the loss x where the weighted tail probability hits 1 − α, by bisection:</span><code>(1/N) Σ w<sub>i</sub>·1{L<sub>i</sub> &gt; x} = 1 − α</code></li>
     </ol>
     <div class="read">
       <div><b id="iIS">–</b><span>IS VaR, mean of 100 runs</span></div>
       <div class="hot"><b id="iTrue">–</b><span>true Student-t VaR</span></div>
       <div class="hot"><b id="iBias">–</b><span>IS bias vs the truth</span></div>
       <div><b id="iVR">–</b><span>variance reduction vs plain MC</span></div>
-      <div><b id="iESS">–</b><span>effective sample size, this run</span></div>
+      <div><b id="iESS">–</b><span>effective sample size, mean of 100 runs</span></div>
     </div>
     <div class="plot" id="pDens"></div>
-    <p class="cap">Top: the model's loss density, the tilted sampling density centred on the target VaR, and the true Student-t density. Bottom: the likelihood weight of 300 draws from one run of N = 10,000. A few draws on the near side carry most of the weight, and that concentration gets worse as α rises.</p>
+    <p class="cap">Top: the model's loss density, the shifted density the draws come from (centred on the model VaR), and the true Student-t density. Bottom: the weights of 300 of the 10,000 draws in one run. The heaviest weights sit on a few draws far short of the tail, which is what drags the effective sample size down, and it gets worse as α rises. VaR only uses draws in the shaded tail, where every weight is small, so the estimate is still tight.</p>
     <div class="plot" id="pStrip"></div>
-    <div class="ctl"><button class="btn" id="resample" type="button">Run 100 more replications</button><span class="busy" id="isBusy" aria-live="polite"></span></div>
-    <p class="cap">Each dot is one VaR estimate from N = 10,000 draws. Importance sampling clusters tightly, around the Gaussian answer. Changing ν moves the truth and leaves the estimates where they are.</p>
+    <div class="ctl"><button class="btn" id="resample" type="button">Run a fresh 100</button><span class="busy" id="isBusy" aria-live="polite"></span></div>
+    <p class="cap">Each dot is one VaR estimate from N = 10,000 draws of the Gaussian model, with μ and σ held fixed. Importance sampling clusters tightly, around the Gaussian answer. Changing ν moves the truth and leaves the estimates where they are.</p>
   </section>
 
   <section class="lab" aria-labelledby="h-dmm">
     <span class="kicker">Estimator 2 · robust</span>
     <h2 id="h-dmm"><svg class="star" aria-hidden="true"><use href="#spark"/></svg>Discrete moment matching: a bracket instead of a point</h2>
     <ol class="steps">
-      <li><span>Put the loss on a grid of support points:</span><code>X₀ &lt; X₁ &lt; … &lt; Xₘ</code></li>
-      <li><span>Treat the probability on each point as an unknown:</span><code>pⱼ ≥ 0,  Σ pⱼ = 1</code></li>
-      <li><span>Only require the first d moments to match:</span><code>Σ pⱼ Xⱼᵏ = mₖ,  k = 1…d</code></li>
-      <li><span>Solve two linear programs at every x for the lowest and highest possible CDF, then read VaR off both envelopes:</span><code>min / max Σ_{Xⱼ ≤ x} pⱼ</code></li>
+      <li><span>Put the loss on a grid of support points:</span><code>X<sub>0</sub> &lt; X<sub>1</sub> &lt; … &lt; X<sub>m</sub></code></li>
+      <li><span>Treat the probability on each point as an unknown:</span><code>p<sub>j</sub> ≥ 0,  Σ p<sub>j</sub> = 1</code></li>
+      <li><span>Only require the first d moments of the Gaussian model to match:</span><code>Σ p<sub>j</sub> X<sub>j</sub><sup>k</sup> = m<sub>k</sub>,  k = 1…d</code></li>
+      <li><span>Solve two linear programs at every x for the lowest and highest possible CDF, then read VaR off both envelopes:</span><code>min / max  Σ p<sub>j</sub>·1{X<sub>j</sub> ≤ x}</code></li>
     </ol>
-    <div class="ctl"><span class="k">Moments matched d</span><span class="chips" id="dChips"><button class="chip" type="button" data-d="2">2</button><button class="chip" type="button" data-d="3">3</button><button class="chip" type="button" data-d="4">4</button><button class="chip" type="button" data-d="5">5</button><button class="chip" type="button" data-d="6">6</button><button class="chip" type="button" data-d="7">7</button></span><span class="busy" id="dBusy" aria-live="polite"></span></div>
+    <div class="ctl"><span class="k">Moments matched <span class="sym">d</span></span><span class="chips" id="dChips"><button class="chip" type="button" data-d="2">2</button><button class="chip" type="button" data-d="3">3</button><button class="chip" type="button" data-d="4">4</button><button class="chip" type="button" data-d="5">5</button><button class="chip" type="button" data-d="6">6</button><button class="chip" type="button" data-d="7">7</button></span><span class="busy" id="dBusy" aria-live="polite"></span></div>
     <div class="read">
       <div><b id="dLo">–</b><span>lower VaR bound</span></div>
       <div><b id="dHi">–</b><span>upper VaR bound</span></div>
@@ -179,17 +181,17 @@ tbody tr:hover td{background:var(--paper-2)}
       <div><span id="dPill" class="pill ok">–</span><span id="dWidth"></span></div>
     </div>
     <div class="plot" id="pDmm"></div>
-    <p class="cap">The shaded band holds every tail probability any distribution with these d moments can have. Few moments give a wide, conservative bracket; more moments tighten it toward the Gaussian, and at some point the bracket can stop containing the truth.</p>
+    <p class="cap">The shaded band holds every tail probability that a distribution on the grid can have while matching the Gaussian's first d moments. More moments tighten it toward the Gaussian. <span id="dNote"></span></p>
     <div class="plot" id="pAtoms"></div>
-    <p class="cap">The worst case behind the upper bound: a discrete distribution with exactly the Gaussian's first d moments that parks just over 1 − α of its mass at the upper bound. Mass on a log scale. Computed live: 201-point grid on [−8σ, 12σ], moments of the calibrated Gaussian, dense two-phase simplex.</p>
+    <p class="cap">The worst case behind the upper bound: a discrete distribution with exactly the Gaussian's first d moments and just over 1 − α of its mass at or beyond that bound. Mass on a log scale. Computed live with a two-phase simplex on a 201-point grid, 8σ below the mean loss to 12σ above it.</p>
   </section>
 
   <section class="lab" aria-labelledby="h-tab">
     <span class="kicker">From the paper</span>
     <h2 id="h-tab"><svg class="star" aria-hidden="true"><use href="#spark"/></svg>The numbers</h2>
-    <p>Table 1 of the working paper, in return units, with the bias as a share of the true VaR added. The row matching the controls above is highlighted. The live demos above use one fixed σ, so their figures land close to these rather than exactly on them.</p>
+    <p>Table 1 of the working paper, in return units, with the bias as a share of the true VaR added. The row matching the controls above is highlighted. The true VaRs match the live charts. The sampling results differ a little because the paper refits μ and σ to a fresh 504-day Student-t sample in each of 40 trials, while the charts hold them fixed. With only 40 trials, ν = 5 at 99.5% landed on 16.5%; the charts above give about 18%. The refitting is also why most of the spread in the IS std column is calibration noise, not sampling noise.</p>
     <div class="tbl"><table>
-      <thead><tr><th>ν</th><th>α</th><th>True VaR</th><th>IS mean</th><th>IS std</th><th>IS bias</th><th>Bias %</th><th>ESS</th><th>Max weight</th></tr></thead>
+      <thead><tr><th><span class="sym">ν</span></th><th><span class="sym">α</span></th><th>True VaR</th><th>IS mean</th><th>IS std</th><th>IS bias</th><th>Bias %</th><th>ESS</th><th>Max weight</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table></div>
   </section>
@@ -362,11 +364,15 @@ if(typeof self!=="undefined") self.TailMath=M;
 <script>
 (function(){
 "use strict";
-const SIG = 1.08; // daily vol in %, implied by Table 1
+const SIG = 1.1287, MU = 0.1341; // daily vol and mean return in %, from the paper's QQQ_IS notebook (501 returns)
+const Z0 = MU/SIG;                // standardised loss at which the actual loss is zero
 const S = { nu:5, alpha:0.995, d:4, seed:11 };
 const dmmCache = {}, isCache = {};
 const $ = id => document.getElementById(id);
-const pct = s => (s*SIG).toFixed(2)+"%";
+const lossPct = z => z*SIG-MU;    // charts work in standardised losses z; loss in % = z*sigma - mu
+const neg = t => t.replace("-","−");
+const pct = z => neg(lossPct(z).toFixed(2))+"%";
+const vsTrue = (z,zt) => (lossPct(z)/lossPct(zt)-1)*100;
 const NS = "http://www.w3.org/2000/svg";
 const MATH = window.TailMath;
 
@@ -374,7 +380,7 @@ const MATH = window.TailMath;
 function workerMain(self){
   const M = self.TailMath;
   const grid=[]; for(let i=0;i<=200;i++) grid.push(-8+i*0.1);
-  const xs=[];   for(let i=0;i<=200;i++) xs.push(i*0.05);
+  const xs=[];   for(let i=0;i<=100;i++) xs.push(i*0.1);   // thresholds sit on the support points
   self.onmessage = function(e){
     const m = e.data;
     if(m.type==="dmm"){
@@ -393,7 +399,7 @@ function workerMain(self){
     }
     if(m.type==="is"){
       const a=m.alpha, z=M.ninv(a), N=10000, R=M.rng(m.seed), reps=100;
-      const isEst=[], mcEst=[]; let sample=null, stats=null;
+      const isEst=[], mcEst=[]; let sample=null; const stats={ess:0,maxShare:0};
       const L=new Float64Array(N), W=new Float64Array(N), P=new Float64Array(N);
       for(let r=0;r<reps;r++){
         for(let i=0;i<N;i++){ const x=R.n()+z; L[i]=x; W[i]=Math.exp(-z*x+z*z/2); P[i]=R.n(); }
@@ -402,8 +408,9 @@ function workerMain(self){
         for(let it=0;it<48;it++){ const mid=(lo+hi)/2; let s=0; for(let i=0;i<N;i++) if(L[i]>mid) s+=W[i]; if(s>tgt) lo=mid; else hi=mid; }
         isEst.push((lo+hi)/2);
         mcEst.push(M.mcVar(P,a));
+        const st=M.essStats(W); stats.ess+=st.ess/reps; stats.maxShare+=st.maxShare/reps;
         if(r===0){
-          stats=M.essStats(W); let tot=0; for(let i=0;i<N;i++) tot+=W[i];
+          let tot=0; for(let i=0;i<N;i++) tot+=W[i];
           sample=[]; for(let i=0;i<300;i++) sample.push([L[i], W[i]/tot]);
         }
       }
@@ -457,11 +464,11 @@ const isPhone=()=>window.innerWidth<560;
 function xAxisPct(f, x, lo, hi, step){
   const y=f.h-f.m.b;
   el("line",{x1:f.m.l,x2:f.w-f.m.r,y1:y,y2:y,stroke:"var(--ink)","stroke-width":1},f.svg);
-  const s0=Math.ceil(lo*SIG/step)*step;
-  for(let v=s0; v<=hi*SIG+1e-9; v+=step){
-    const px=x(v/SIG);
+  const s0=Math.ceil(lossPct(lo)/step-1e-9)*step;
+  for(let v=s0; v<=lossPct(hi)+1e-9; v+=step){
+    const px=x((v+MU)/SIG);
     el("line",{x1:px,x2:px,y1:y,y2:y+4,stroke:"var(--ink)"},f.svg);
-    el("text",{x:px,y:y+16,"text-anchor":"middle"},f.svg,(Math.round(v*10)/10)+"%");
+    el("text",{x:px,y:y+16,"text-anchor":"middle"},f.svg,neg(String(Math.round(v*10)/10||0))+"%");
   }
 }
 function yAxisLog(f, y, d0, d1, fmt){
@@ -494,7 +501,7 @@ function label(f, x, y, txt, cls, anchor){ return el("text",{x,y,"text-anchor":a
 function renderTail(){
   const a=S.alpha, nu=S.nu, zg=MATH.ninv(a), zt=MATH.tinv(a,nu);
   $("gGauss").textContent=pct(zg); $("gTrue").textContent=pct(zt);
-  $("gGap").textContent=((1-zg/zt)*100).toFixed(1)+"%";
+  $("gGap").textContent=(-vsTrue(zg,zt)).toFixed(1)+"%";
   const h=isPhone()?260:320, f=frame($("pTail"),h,{l:52,r:18,t:14,b:34});
   f.svg.setAttribute("aria-label",`Tail probability of the 1-day loss: Gaussian VaR ${pct(zg)} versus Student-t VaR ${pct(zt)} at ${a*100}%`);
   const X0=0.5,X1=6.2,Y0=1e-5,Y1=0.3;
@@ -515,9 +522,9 @@ function renderTail(){
     el("circle",{cx:x(v),cy:ya,r:5,fill:c,stroke:"var(--paper)","stroke-width":2},f.svg);
   });
   // direct labels
-  const lx=X1-0.25;
-  label(f,f.w-f.m.r-4,Math.min(f.h-f.m.b-30,Math.max(f.m.t+12,y(MATH.tsf(lx,nu))-10)),`Student-t, ν = ${nu}`,"red","end");
-  const lg=1.6; label(f,x(lg)+6,y(MATH.nsf(lg))+16,"Gaussian","ink");
+  const lx=Math.min(X1-100/f.iw*(X1-X0),MATH.tinv(1-4e-5,nu));
+  label(f,x(lx)+6,y(MATH.tsf(lx,nu))-7,`Student-t, ν = ${nu}`,"red");
+  const lg=3.9; label(f,x(lg)-9,y(MATH.nsf(lg))+6,"Gaussian","ink","end");
   label(f,(x(zg)+x(zt))/2,f.h-f.m.b-8,"gap","red","middle");
   hover(f,(px)=>{
     const v=X0+(px-f.m.l)/f.iw*(X1-X0), pg=MATH.nsf(v), pt=MATH.tsf(v,nu);
@@ -535,20 +542,20 @@ function renderIS(){
   const mean=v=>v.reduce((s,q)=>s+q,0)/v.length, sd=v=>{const m=mean(v);return Math.sqrt(v.reduce((s,q)=>s+(q-m)*(q-m),0)/(v.length-1));};
   const mIS=mean(data.isEst);
   $("iIS").textContent=pct(mIS);
-  $("iBias").textContent=((mIS/zt-1)*100).toFixed(1)+"%";
+  $("iBias").textContent=neg(vsTrue(mIS,zt).toFixed(1))+"%";
   $("iVR").textContent="×"+Math.round(Math.pow(sd(data.mcEst)/sd(data.isEst),2));
   $("iESS").textContent=Math.round(data.stats.ess);
   drawDensity(data); drawStrip(data);
 }
 function drawDensity(data){
   const a=S.alpha, nu=S.nu, z=MATH.ninv(a);
-  const top=isPhone()?180:220, bot=80, gapH=26, h=top+gapH+bot;
+  const top=isPhone()?180:220, bot=70, gapH=34, h=14+top+gapH+bot+34;
   const f=frame($("pDens"),h,{l:52,r:18,t:14,b:34});
   f.svg.setAttribute("aria-label","Model density, tilted sampling density and true density of the loss, with likelihood weights of sampled draws");
   const X0=-4,X1=6.5, x=lin(X0,X1,f.m.l,f.w-f.m.r);
-  const y=lin(0,0.43,f.m.t+top-14,f.m.t);
+  const yMax=Math.max(0.43,MATH.tpdf(0,nu)*1.06), y=lin(0,yMax,f.m.t+top-14,f.m.t);
   const xs=[]; for(let i=0;i<=260;i++) xs.push(X0+(X1-X0)*i/260);
-  [0.1,0.2,0.3,0.4].forEach(v=>{ el("line",{x1:f.m.l,x2:f.w-f.m.r,y1:y(v),y2:y(v),stroke:"var(--grid)"},f.svg); });
+  [0.1,0.2,0.3,0.4,0.5,0.6].filter(v=>v<yMax).forEach(v=>{ el("line",{x1:f.m.l,x2:f.w-f.m.r,y1:y(v),y2:y(v),stroke:"var(--grid)"},f.svg); });
   el("text",{x:f.m.l-6,y:f.m.t+8,"text-anchor":"end"},f.svg,"density");
   el("line",{x1:f.m.l,x2:f.w-f.m.r,y1:y(0),y2:y(0),stroke:"var(--ink)"},f.svg);
   // tail region beyond target
@@ -557,29 +564,29 @@ function drawDensity(data){
   el("path",{d:path(xs.map(v=>[x(v),y(MATH.npdf(v))])),fill:"none",stroke:"var(--ink)","stroke-width":2},f.svg);
   el("path",{d:path(xs.map(v=>[x(v),y(MATH.npdf(v-z))])),fill:"none",stroke:"var(--ink)","stroke-width":1.75,"stroke-dasharray":"6 4"},f.svg);
   el("path",{d:path(xs.map(v=>[x(v),y(MATH.tpdf(v,nu))])),fill:"none",stroke:"var(--red)","stroke-width":1.75},f.svg);
-  label(f,x(-1.2),y(MATH.npdf(-1.2))-8,"model N(μ, σ²)","ink","end");
-  label(f,x(z+1.15)+4,y(MATH.npdf(1.15))-6,"tilted N(μ − θ, σ²)","ink");
-  label(f,x(0.12)+4,y(MATH.tpdf(0,nu))-6,`true t, ν = ${nu}`,"red");
+  label(f,x(-1.2)-8,y(MATH.npdf(-1.2)),isPhone()?"model":"model (Gaussian)","ink","end");
+  label(f,x(z+1.15)+8,y(MATH.npdf(1.15)),isPhone()?"shifted":"shifted sampling density","ink");
+  label(f,x(0.4)+8,y(MATH.tpdf(0.4,nu)),`true t, ν = ${nu}`,"red");
   // weights panel
-  const by=f.m.t+top+gapH, base=by+bot-4;
-  el("line",{x1:f.m.l,x2:f.w-f.m.r,y1:base,y2:base,stroke:"var(--ink)"},f.svg);
+  const base=f.h-f.m.b, by=base-bot;
+  el("rect",{x:x(z),y:by,width:f.w-f.m.r-x(z),height:bot,fill:"var(--band)"},f.svg);
   el("text",{x:f.m.l-6,y:by+8,"text-anchor":"end"},f.svg,"weight");
   if(data){
     const mx=Math.max(...data.sample.map(s=>s[1]));
     const yw=lin(0,mx,base,by);
-    data.sample.forEach(([L,w])=>{ if(L<X0||L>X1) return; el("line",{x1:x(L),x2:x(L),y1:base,y2:yw(w),stroke:w>mx*0.25?"var(--red)":"var(--ink)","stroke-width":1.25,"stroke-opacity":w>mx*0.25?1:0.55},f.svg); });
-    el("text",{x:f.w-f.m.r,y:by+8,"text-anchor":"end"},f.svg,`largest share of total weight ${(data.stats.maxShare*100).toFixed(1)}% (this run)`);
+    data.sample.forEach(([L,w])=>{ if(L<X0||L>X1) return; el("line",{x1:x(L),x2:x(L),y1:base,y2:yw(w),stroke:"var(--ink)","stroke-width":1.5},f.svg); });
+    el("text",{x:f.w-f.m.r,y:by-7,"text-anchor":"end"},f.svg,isPhone()?`largest ${(data.stats.maxShare*100).toFixed(1)}% of total`:`largest single weight: ${(data.stats.maxShare*100).toFixed(1)}% of the total (mean of 100 runs)`);
   } else el("text",{x:(f.m.l+f.w-f.m.r)/2,y:base-24,"text-anchor":"middle"},f.svg,"simulating…");
   xAxisPct(f,x,X0,X1,2);
   el("text",{x:f.w-f.m.r,y:f.h-4,"text-anchor":"end"},f.svg,"1-day loss →");
   hover(f,(px)=>{
     const v=X0+(px-f.m.l)/f.iw*(X1-X0);
-    return {html:`loss ${pct(v)}<br>model ${MATH.npdf(v).toFixed(3)}<br>tilted ${MATH.npdf(v-z).toFixed(3)}<br>true t ${MATH.tpdf(v,nu).toFixed(3)}<br>weight w(x) ${Math.exp(-z*v+z*z/2).toPrecision(3)}`};
+    return {html:`loss ${pct(v)}<br>model ${MATH.npdf(v).toFixed(3)}<br>shifted ${MATH.npdf(v-z).toFixed(3)}<br>true t ${MATH.tpdf(v,nu).toFixed(3)}<br>weight ${Math.exp(-z*v+z*z/2).toPrecision(3)}`};
   });
 }
 function drawStrip(data){
   const a=S.alpha, nu=S.nu, z=MATH.ninv(a), zt=MATH.tinv(a,nu);
-  const h=190, f=frame($("pStrip"),h,{l:isPhone()?86:130,r:18,t:30,b:34});
+  const h=190, f=frame($("pStrip"),h,{l:isPhone()?76:152,r:18,t:30,b:34});
   f.svg.setAttribute("aria-label","VaR estimates from 100 replications of plain Monte Carlo and importance sampling");
   let all=[z,zt]; if(data) all=all.concat(data.mcEst,data.isEst);
   const X0=Math.min(...all)-0.08, X1=Math.max(...all)+0.08, x=lin(X0,X1,f.m.l,f.w-f.m.r);
@@ -594,11 +601,11 @@ function drawStrip(data){
     const R=MATH.rng(3);
     rows.forEach(([,ry,est])=>est.forEach(v=>{ const jy=ry+(R.u()-0.5)*20; el("circle",{cx:x(v),cy:jy,r:3.5,fill:"var(--ink)","fill-opacity":0.45,stroke:"var(--paper)","stroke-width":1},f.svg); dots.push([x(v),jy,v]); }));
   } else el("text",{x:(f.m.l+f.w-f.m.r)/2,y:f.m.t+58,"text-anchor":"middle"},f.svg,"simulating…");
-  const step=X1-X0>0.8?0.2:0.1; xAxisPct(f,x,X0,X1,step);
+  const span=(X1-X0)*SIG, step=span>2?0.5:span>0.8?0.2:0.1; xAxisPct(f,x,X0,X1,step);
   hover(f,(px,py)=>{
     let best=null,bd=1e9; dots.forEach(d=>{ const dd=Math.hypot(d[0]-px,d[1]-py); if(dd<bd){bd=dd;best=d;} });
     if(!best||bd>18) return null;
-    return {x:best[0],noCross:true,html:`estimate ${pct(best[2])}<br>vs truth ${((best[2]/zt-1)*100).toFixed(1)}%`};
+    return {x:best[0],noCross:true,html:`estimate ${pct(best[2])}<br>vs truth ${neg(vsTrue(best[2],zt).toFixed(1))}%`};
   });
 }
 
@@ -611,29 +618,36 @@ function readVaR(m,a){
 function renderDMM(){
   const a=S.alpha, nu=S.nu, zt=MATH.tinv(a,nu), zg=MATH.ninv(a), m=dmmCache[S.d];
   document.querySelectorAll("#dChips .chip").forEach(c=>c.setAttribute("aria-pressed",String(+c.dataset.d===S.d)));
-  $("dTrue").textContent=pct(zt);
-  if(!m){ $("dBusy").textContent=`Solving ${2*201} linear programs…`; request({type:"dmm",d:S.d}); ["dLo","dHi"].forEach(i=>$(i).textContent="–"); drawDmm(null); drawAtoms(null); return; }
+  $("dTrue").textContent=pct(zt); dmmNote();
+  if(!m){ $("dBusy").textContent=`Solving ${2*101} linear programs…`; request({type:"dmm",d:S.d}); ["dLo","dHi","dPill"].forEach(i=>$(i).textContent="–"); $("dPill").className="pill ok"; $("dWidth").textContent=""; drawDmm(null); drawAtoms(null); return; }
   $("dBusy").textContent="";
   const r=readVaR(m,a);
   $("dLo").textContent=r.lo===null?"–":pct(r.lo);
   $("dHi").textContent=r.hi===null?"> "+pct(10):pct(r.hi);
   const inside=r.lo!==null&&zt>=r.lo&&(r.hi===null||zt<=r.hi);
-  const pill=$("dPill"); pill.className="pill "+(inside?"ok":"miss"); pill.textContent=inside?"✓ brackets the true VaR":"✕ misses the true VaR";
+  const pill=$("dPill"); pill.className="pill "+(inside?"ok":"miss"); pill.textContent=inside?"✓ contains the true VaR":"✕ misses the true VaR";
   $("dWidth").textContent=r.hi===null?"upper bound beyond the grid":`bracket width ${((r.hi-r.lo)*SIG).toFixed(2)} pts`;
   drawDmm(m,r); drawAtoms(m,r);
+}
+function dmmNote(){ // when is containment guaranteed? only while the true t shares every matched moment
+  const d=S.d, nu=S.nu;
+  $("dNote").textContent = d===2||(d===3&&nu>3)
+    ? `With d = ${d} the true Student-t has the same moments, so its VaR has to fall inside (up to the grid).`
+    : d===3 ? "At ν = 3 the Student-t has no finite third moment, so containing the truth is no longer guaranteed."
+    : `From d = 4 the Gaussian's moments are the wrong ones: its kurtosis is 3, the true Student-t's is ${nu>4?(3+6/(nu-4)).toFixed(1):"infinite"}. If the bracket still contains the truth, that is slack, not a guarantee.`;
 }
 function drawDmm(m,r){
   const a=S.alpha, nu=S.nu, zt=MATH.tinv(a,nu);
   const h=isPhone()?260:320, f=frame($("pDmm"),h,{l:52,r:18,t:14,b:34});
   f.svg.setAttribute("aria-label",`Moment-matching bounds on the tail probability with ${S.d} moments`);
-  const X0=0,X1=7.5,Y0=1e-4,Y1=1;
+  const X0=Z0,X1=7.6,Y0=1e-4,Y1=1;
   const x=lin(X0,X1,f.m.l,f.w-f.m.r), y=logs(Y0,Y1,f.h-f.m.b,f.m.t);
   yAxisLog(f,y,Y0,Y1,pctLbl); xAxisPct(f,x,X0,X1,1);
   el("text",{x:f.w-f.m.r,y:f.h-4,"text-anchor":"end"},f.svg,"1-day loss →");
   const g=el("g",{"clip-path":f.clip},f.svg);
   if(m){
     const up=[],dn=[];
-    m.xs.forEach((v,i)=>{ if(v>X1+0.05) return; up.push([x(v),y(Math.max(Y0/2,1-m.lo[i]))]); dn.push([x(v),y(Math.max(Y0/2,1-m.hi[i]))]); });
+    m.xs.forEach((v,i)=>{ if(v>X1+0.1) return; up.push([x(v),y(Math.max(Y0/2,1-m.lo[i]))]); dn.push([x(v),y(Math.max(Y0/2,1-m.hi[i]))]); });
     el("path",{d:path(up)+path(dn.slice().reverse()).replace(/^M/,"L")+"Z",fill:"var(--band)",stroke:"none"},g);
     el("path",{d:path(up),fill:"none",stroke:"var(--ink)","stroke-width":1.25},g);
     el("path",{d:path(dn),fill:"none",stroke:"var(--ink)","stroke-width":1.25},g);
@@ -643,22 +657,22 @@ function drawDmm(m,r){
   el("path",{d:path(xs.map(v=>[x(v),y(MATH.tsf(v,nu))])),fill:"none",stroke:"var(--red)","stroke-width":2.25},g);
   const ya=y(1-a);
   el("line",{x1:f.m.l,x2:f.w-f.m.r,y1:ya,y2:ya,stroke:"var(--ink)","stroke-dasharray":"5 4","stroke-opacity":0.6},f.svg);
-  el("text",{x:f.m.l+6,y:ya+14},f.svg,`1 − α = ${pctLbl(1-a)}`);
-  label(f,x(1.1),y(MATH.nsf(1.1))+16,"Gaussian","ink");
-  const lt=Math.min(6.2,zt+0.6); label(f,x(lt),y(MATH.tsf(lt,nu))+16,`true t, ν = ${nu}`,"red");
+  el("text",{x:f.w-f.m.r-4,y:ya-6,"text-anchor":"end"},f.svg,`1 − α = ${pctLbl(1-a)}`);
+  label(f,x(3.43)-8,y(3e-4)+4,"Gaussian","ink","end");
+  const lt=Math.min(X1-92/f.iw*(X1-X0),MATH.tinv(1-3e-4,nu)); label(f,x(lt)+8,y(MATH.tsf(lt,nu))+(Math.abs(y(MATH.tsf(lt,nu))-10-y(1-a))<16?24:-6),`true t, ν = ${nu}`,"red");
   if(m){
-    label(f,x(0.25),y(0.5),`feasible band, d = ${S.d}`,"ink");
+    label(f,f.w-f.m.r-4,f.m.t+14,`shaded: possible with ${S.d} matched moments`,"ink","end");
     if(r.lo!==null){
       const x1=x(r.lo), x2=r.hi===null?f.w-f.m.r:x(Math.min(r.hi,X1));
       el("line",{x1,x2,y1:ya,y2:ya,stroke:"var(--ink)","stroke-width":4},f.svg);
       [x1,x2].forEach(px=>el("line",{x1:px,x2:px,y1:ya-9,y2:ya+9,stroke:"var(--ink)","stroke-width":2.5},f.svg));
       el("circle",{cx:x(zt),cy:ya,r:5.5,fill:"var(--red)",stroke:"var(--paper)","stroke-width":2},f.svg);
-      label(f,x1,ya-14,"lower","ink","middle"); if(r.hi!==null&&r.hi<=X1) label(f,x2,ya-14,"upper","ink","middle");
+      label(f,x1+4,ya-13,"lower","ink",x1<f.m.l+36?"start":"end"); if(r.hi!==null&&r.hi<=X1) label(f,x2-4,ya-13,"upper","ink","start");
     }
   }
   hover(f,(px)=>{
     const v=X0+(px-f.m.l)/f.iw*(X1-X0); let s=`loss ≥ ${pct(v)}<br>Gaussian ${pctLbl(MATH.nsf(v))}<br>Student-t ${pctLbl(MATH.tsf(v,nu))}`;
-    if(m){ const i=Math.min(m.xs.length-1,Math.max(0,Math.round(v/0.05))); s+=`<br>band ${pctLbl(1-m.hi[i])} – ${pctLbl(1-m.lo[i])}`; }
+    if(m){ const i=Math.min(m.xs.length-1,Math.max(0,Math.round(v/0.1))); s+=`<br>band ${pctLbl(1-m.hi[i])} – ${pctLbl(1-m.lo[i])}`; }
     return {html:s};
   });
 }
@@ -672,14 +686,14 @@ function drawAtoms(m,r){
   if(!m||r.ix<0){ el("text",{x:(f.m.l+f.w-f.m.r)/2,y:f.m.t+60,"text-anchor":"middle"},f.svg,m?"no binding distribution in range":"solving…"); return; }
   const at=m.atoms[r.ix], xb=m.xs[r.ix], base=f.h-f.m.b;
   el("line",{x1:x(xb),x2:x(xb),y1:f.m.t,y2:base,stroke:"var(--red)","stroke-dasharray":"4 4"},f.svg);
-  el("text",{x:x(xb)-6,y:f.m.t-6,"text-anchor":"end"},f.svg,`evaluated just below the upper bound`);
+  { const t=r.hi===null?"largest loss tested":"just below the upper bound", left=x(xb)>180; el("text",{x:x(xb)+(left?-6:6),y:f.m.t-6,"text-anchor":left?"end":"start"},f.svg,t); }
   const pts=[];
   at.forEach(([gx,p])=>{
     const tail=gx>xb; const c=tail?"var(--red)":"var(--ink)";
     el("line",{x1:x(gx),x2:x(gx),y1:base,y2:y(Math.max(p,Y0)),stroke:c,"stroke-width":2},f.svg);
     el("circle",{cx:x(gx),cy:y(Math.max(p,Y0)),r:4.5,fill:c,stroke:"var(--paper)","stroke-width":1.5},f.svg);
     pts.push([x(gx),y(Math.max(p,Y0)),gx,p]);
-    if(tail) label(f,x(gx)+8,y(p)+4,`${(p*100).toFixed(2)}% at ${pct(gx)}`,"red");
+    if(tail&&p>=1e-4){ const right=x(gx)<f.w-f.m.r-108; label(f,x(gx)+(right?9:-9),y(p)+4,`${(p*100).toFixed(2)}% at ${pct(gx)}`,"red",right?"start":"end"); }
   });
   hover(f,(px,py)=>{
     let best=null,bd=1e9; pts.forEach(q=>{const dd=Math.abs(q[0]-px); if(dd<bd){bd=dd;best=q;}});
@@ -689,9 +703,10 @@ function drawAtoms(m,r){
 }
 
 /* ---------- section 4: paper table ---------- */
-const T1=[[5,.990,.0281,.0252,.0017,-.0029,154,.056],[5,.995,.0339,.0283,.0022,-.0056,91,.081],[7,.990,.0273,.0246,.0013,-.0026,154,.056],[7,.995,.0320,.0276,.0013,-.0044,91,.081],[10,.990,.0266,.0249,.0010,-.0017,154,.056],[10,.995,.0307,.0276,.0009,-.0030,91,.081]];
+// last column: bias as % of true VaR, from re-running the paper's notebook (unrounded)
+const T1=[[5,.990,.0281,.0252,.0017,-.0029,154,.056,-10.4],[5,.995,.0339,.0283,.0022,-.0056,91,.081,-16.5],[7,.990,.0273,.0246,.0013,-.0026,154,.056,-9.6],[7,.995,.0320,.0276,.0013,-.0044,91,.081,-13.7],[10,.990,.0266,.0249,.0010,-.0017,154,.056,-6.3],[10,.995,.0307,.0276,.0009,-.0030,91,.081,-9.9]];
 function renderTable(){
-  $("tbody").innerHTML=T1.map(r=>`<tr class="${r[0]===S.nu&&r[1]===S.alpha?"hl":""}"><td>${r[0]}</td><td>${(r[1]*100).toFixed(1)}%</td><td>${r[2].toFixed(4)}</td><td>${r[3].toFixed(4)}</td><td>${r[4].toFixed(4)}</td><td>${r[5].toFixed(4)}</td><td>${(r[5]/r[2]*100).toFixed(1)}%</td><td>${r[6]}</td><td>${r[7].toFixed(3)}</td></tr>`).join("");
+  $("tbody").innerHTML=T1.map(r=>`<tr class="${r[0]===S.nu&&r[1]===S.alpha?"hl":""}"><td>${r[0]}</td><td>${(r[1]*100).toFixed(1)}%</td><td>${r[2].toFixed(4)}</td><td>${r[3].toFixed(4)}</td><td>${r[4].toFixed(4)}</td><td>${neg(r[5].toFixed(4))}</td><td>${neg(r[8].toFixed(1))}%</td><td>${r[6]}</td><td>${r[7].toFixed(3)}</td></tr>`).join("");
 }
 
 /* ---------- controls ---------- */

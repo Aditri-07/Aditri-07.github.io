@@ -69,6 +69,8 @@ a,button,.btn,.chip,input[type=range],label{cursor:url("data:image/svg+xml,%3Csv
 .s-building,.s-reading{background:var(--red);border-color:var(--red);color:var(--paper)}
 .s-exploring,.s-queued,.s-paper{border-color:var(--red);color:var(--red)}
 .s-question,.s-collab{border-style:dashed}
+.s-log{border-color:transparent;padding-left:0;color:var(--ink-soft)}
+.s-used{background:var(--ink);color:var(--paper)}
 .s-read{color:var(--ink-soft);border-color:var(--rule)}
 .acts{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:var(--mono);font-size:12px;white-space:nowrap;margin-top:3px}
 .acts a:hover,.note a:hover,.empty a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -122,6 +124,11 @@ a.repo:hover{background:var(--ink);color:var(--paper)}
     <div class="items" id="ideas"></div>
   </section>
 
+  <section aria-labelledby="lately-h">
+    <h2 class="sec" id="lately-h">Lately <small>newest first</small></h2>
+    <div class="items" id="lately"></div>
+  </section>
+
   <section aria-labelledby="reading-h">
     <h2 class="sec" id="reading-h">Reading <small id="paperCount"></small></h2>
     <div class="items" id="papers"></div>
@@ -167,7 +174,8 @@ a.repo:hover{background:var(--ink);color:var(--paper)}
   EDIT HERE. Everything on the page is generated from this block.
   ideas:  status is one of building | exploring | thinking | question
           link (optional) = where "see it" points
-  papers: status is one of reading | queued | read
+  lately: dated progress notes, newest first; link is optional
+  papers: status is one of reading | queued | used | read
   ============================================================
 -->
 <script type="application/json" id="data">
@@ -176,8 +184,15 @@ a.repo:hover{background:var(--ink);color:var(--paper)}
   "ideas": [
     {
       "status": "building",
+      "title": "A neural network for the SPX vol surface",
+      "text": "One network shared across all of 2023, with 16 learned numbers per day, built on 1.2 million real option quotes. On days it never trained on it is off by about 0.08 vol points, inside the bid-ask spread 79% of the time. Heston and SVI benchmarks are still to come.",
+      "tags": ["neural networks", "implied vol", "SPX"],
+      "link": "work-neural-vol.html"
+    },
+    {
+      "status": "building",
       "title": "Commodity volatility surfaces",
-      "text": "WTI and Henry Hub options priced with Black-76 and Bachelier, four smile fits (SABR, SVI, quadratic, PCHIP) and an arbitrage check on top.",
+      "text": "WTI and Henry Hub options priced with Black-76 and Bachelier, four smile fits (SABR, SVI, quadratic, PCHIP) and an arbitrage check on top. It still runs on synthetic quotes; real market data is the missing piece.",
       "tags": ["commodities", "vol surfaces"],
       "link": "vol-surface.html"
     },
@@ -189,8 +204,14 @@ a.repo:hover{background:var(--ink);color:var(--paper)}
     },
     {
       "status": "thinking",
+      "title": "Can you forecast tomorrow's surface from 16 numbers?",
+      "text": "The next stage of the neural surface: predict tomorrow's 16 numbers from past ones and see if that beats assuming tomorrow looks like today. One year of data is probably too short, so I want 2021 and 2022 in there too.",
+      "tags": ["forecasting", "implied vol", "ML"]
+    },
+    {
+      "status": "thinking",
       "title": "How uncertain is a Heston calibration?",
-      "text": "Stochastic-vol parameters are poorly identified. How much does that move exotic prices, and can ML say how far to trust a fit?",
+      "text": "This is where the neural surface project started, before I moved it onto real quotes. Heston comes back there as a benchmark. The original question is still open: the parameters are poorly identified, so how much does that move exotic prices?",
       "tags": ["stochastic vol", "calibration", "ML"]
     },
     {
@@ -219,8 +240,18 @@ a.repo:hover{background:var(--ink);color:var(--paper)}
       "tags": ["AI capex", "commodities"]
     }
   ],
-  "papers": [],
+  "lately": [
+    {"date": "Dec 2026", "title": "Corrected the tail-risk page", "text": "The live charts now use the paper's actual QQQ calibration instead of a back-solved one, so the true VaRs match the paper's table. Also spelled out when the moment-matching bracket is guaranteed to contain the truth, and when it isn't.", "link": "work-tail-risk.html"},
+    {"date": "Nov 2026", "title": "The shared network was undertrained, not too small", "text": "Smaller batches at the same compute cut the error by about a third, and training longer cut it again. It now roughly halves the error of a separate network per day on expiries neither has seen.", "link": "work-neural-vol.html"},
+    {"date": "Nov 2026", "title": "First neural surface lost to a polynomial", "text": "It took a bigger network and inputs that know about trading days and Fed and CPI dates to turn that around.", "link": "https://github.com/Aditri-07/neural-vol-surface/blob/main/LOG.md"},
+    {"date": "Nov 2026", "title": "Rebuilt the counterparty credit risk page", "text": "New page with corrected results.", "link": "work-ccr.html"}
+  ],
+  "papers": [
+    {"status": "used", "title": "Deep Smoothing of the Implied Volatility Surface", "authors": "Ackerer, Tagasovska, Vatter", "year": "2020", "url": "https://arxiv.org/abs/1906.05065", "note": "Where the no-arbitrage penalties in my neural surface come from."}
+  ],
   "repos": [
+    {"name": "neural-vol-surface", "url": "https://github.com/Aditri-07/neural-vol-surface"},
+    {"name": "commodity-vol-engine", "url": "https://github.com/Aditri-07/commodity-vol-engine"},
     {"name": "counterparty-credit-risk-imm", "url": "https://github.com/Aditri-07/counterparty-credit-risk-imm"},
     {"name": "Convertible-Bond-Valuation-Risk-Analytics", "url": "https://github.com/Aditri-07/Convertible-Bond-Valuation-Risk-Analytics"},
     {"name": "Prediction-Market-Probability-Surface-Fair-Value-Engine", "url": "https://github.com/Aditri-07/Prediction-Market-Probability-Surface-Fair-Value-Engine"},
@@ -238,7 +269,7 @@ a.repo:hover{background:var(--ink);color:var(--paper)}
   const GH="https://github.com/"+D.repo;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const form=(tpl,title)=>`${GH}/issues/new?template=${tpl}.yml`+(title?`&title=${encodeURIComponent(title)}`:"");
-  const LABEL={building:"building",exploring:"exploring",thinking:"thinking about",question:"open question",reading:"reading",queued:"up next",read:"read"};
+  const LABEL={building:"building",exploring:"exploring",thinking:"thinking about",question:"open question",reading:"reading",queued:"up next",used:"building on",read:"read"};
   const ext=u=>/^https?:/.test(u);
 
   // ideas
@@ -269,10 +300,18 @@ a.repo:hover{background:var(--ink);color:var(--paper)}
     });
   });
 
+  // lately
+  document.getElementById("lately").innerHTML=(D.lately||[]).map(n=>`
+    <article class="item">
+      <span class="status s-log">${esc(n.date)}</span>
+      <div class="main"><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></div>
+      <div class="acts">${n.link?`<a href="${esc(n.link)}">see it ${ext(n.link)?"↗":"→"}</a>`:""}</div>
+    </article>`).join("");
+
   // papers
   const papersEl=document.getElementById("papers");
-  const order={reading:0,queued:1,read:2};
-  const P=[...D.papers].sort((a,b)=>(order[a.status]??3)-(order[b.status]??3));
+  const order={reading:0,used:1,queued:2,read:3};
+  const P=[...D.papers].sort((a,b)=>(order[a.status]??4)-(order[b.status]??4));
   document.getElementById("paperCount").textContent=P.length?`${P.length} on the shelf`:"";
   papersEl.innerHTML=P.length?P.map(p=>`
     <article class="item">
